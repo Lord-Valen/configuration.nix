@@ -49,7 +49,6 @@
 
     nixos = {
       system.stateVersion = "24.11";
-      stylix.targets.qt.enable = false;
     };
 
     to-users.homeManager.home.stateVersion = "24.11";
@@ -72,9 +71,6 @@
         hermes-agent
         deluge
       ];
-      homeManager = {
-        stylix.targets.qt.enable = false;
-      };
     };
   };
 }

@@ -9,7 +9,7 @@ inputs {
 			url "{{fresh_value}}"
 		}
 		fresh-cmd {
-			$ curl -sI "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
+			$ curl -sI "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
 			| grep -i "^link:"
 			| cut -d "<" -f2
 			| cut -d ">" -f1
@@ -29,7 +29,11 @@ inputs {
 	exos-wifi {
 		git {
 			repository "https://github.com/Lord-Valen/exos-wifi.git"
-			ref "b8906f801973785fb7c54519b2e78adfc2aaa839"
+			ref "{{fresh_value}}"
+		}
+		fresh-cmd {
+			$ git ls-remote --branches "https://github.com/Lord-Valen/exos-wifi.git" main
+			| cut -f1
 		}
 	}
 	home-manager {
@@ -37,14 +41,19 @@ inputs {
 			url "https://github.com/nix-community/home-manager/archive/{{fresh_value}}.tar.gz"
 		}
 		fresh-cmd {
-			$ git ls-remote --branches "https://github.com/nix-community/home-manager.git" release-26.05
+			$ git ls-remote --branches "https://github.com/nix-community/home-manager.git" master
 			| cut -f1
+			| head -n1
 		}
 	}
 	elcoco {
 		git {
 			repository "https://github.com/Lord-Valen/elcoco.git"
-			ref "640e4241aa703db2feb4cc8af70089ad4938ebc8"
+			ref "{{fresh_value}}"
+		}
+		fresh-cmd {
+			$ git ls-remote --branches "https://github.com/Lord-Valen/elcoco.git" main
+			| cut -f1
 		}
 	}
 	emacs-overlay {
@@ -87,7 +96,7 @@ inputs {
 			| sed "s|.*refs/tags/||"
 		}
 	}
-	den {
+	den frozen=#true {
 		archive {
 			url "https://github.com/denful/den/archive/{{fresh_value}}.tar.gz"
 		}
@@ -145,7 +154,7 @@ inputs {
 			url "https://github.com/nix-community/stylix/archive/{{fresh_value}}.tar.gz"
 		}
 		fresh-cmd {
-			$ git ls-remote --branches "https://github.com/nix-community/stylix.git" release-26.05
+			$ git ls-remote --branches "https://github.com/nix-community/stylix.git" master
 			| cut -f1
 		}
 	}

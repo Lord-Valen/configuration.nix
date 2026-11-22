@@ -27,7 +27,4 @@
         };
       };
   };
-  den.aspects.stylix.nixos = {
-    stylix.targets.qt.enable = false;
-  };
 }

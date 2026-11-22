@@ -9,5 +9,5 @@
       };
     });
   };
-  den.aspects.ratbag.nixpkgs-overlays = _: [ config.flake.overlays.ratbag ];
+  # den.aspects.ratbag.nixpkgs-overlays = _: [ config.flake.overlays.ratbag ];
 }

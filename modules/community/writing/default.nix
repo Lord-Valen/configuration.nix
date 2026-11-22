@@ -23,12 +23,14 @@
       ];
     };
     homeManager = { pkgs, ... }: {
-      home.packages = with pkgs; [
-        zotero
-        biber
-        libreoffice-fresh
-        typst
-      ];
+      home.packages =
+        with pkgs;
+        [
+          biber
+          libreoffice
+          typst
+        ]
+        ++ lib.optional (lib.versionAtLeast zotero.version "11.0.0") zotero;
     };
   };
 

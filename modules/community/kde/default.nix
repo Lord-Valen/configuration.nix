@@ -13,5 +13,10 @@
 
       programs.ssh.enableAskPassword = true;
     };
+    provides.to-users.homeManager = {
+      # According to docs, this is inherited from the nixos config which infers the platform.
+      # The docs lied.
+      stylix.targets.qt.platform = "kde";
+    };
   };
 }
