@@ -43,6 +43,7 @@
 
       localsend
       steam
+      sunshine
 
       writing
       javascript
